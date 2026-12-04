@@ -258,6 +258,15 @@ dialog#ficha::backdrop{background:rgba(20,22,15,.7);backdrop-filter:blur(3px)}
 .env div{position:relative;z-index:1}
 .env h3{font-family:var(--f);font-weight:800;font-size:19px;letter-spacing:0;color:#fff;margin-bottom:6px}
 .env p{margin:0;font-size:14.5px}
+.pagos{margin-top:18px;background:var(--papel);border:1px solid var(--linea);border-radius:22px;padding:22px 26px;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-items:center}
+.pagos h3{font-family:var(--f);font-weight:800;font-size:17px;letter-spacing:0;color:var(--oscuro);margin:0}
+.pagos ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pagos li{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;color:var(--oscuro)}
+.pagos li svg{width:17px;height:17px;color:var(--oliva)}
+.pagos p{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--suave)}
+@media (max-width:700px){.pagos{grid-template-columns:1fr;padding:20px}}
+.aviso-priv{margin:0;font-size:12.5px;color:var(--suave)}.aviso-priv a{color:var(--oliva);font-weight:600}
+footer a{color:#B9B092}
 .env .ruta-svg{position:absolute;right:-10px;bottom:-14px;width:170px;opacity:.18;color:var(--arena)}
 @media (max-width:860px){.ruta{grid-template-columns:1fr;gap:30px}.ruta::before{top:0;bottom:0;left:45px;right:auto;border-top:0;border-left:3px dashed rgba(75,83,32,.35)}.paso{display:grid;grid-template-columns:90px 1fr;gap:16px;text-align:left;align-items:center}.paso .hx{margin:0}.paso .n{left:66px}.paso p{margin:0}.envios{grid-template-columns:1fr}}
 
@@ -457,6 +466,17 @@ footer img{height:30px;opacity:.8}
       <div class="env a rv"><div class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div><div><h3>Envíos por Servientrega</h3><p>A todo Ecuador. El costo depende de la ciudad y el tamaño del paquete; se lo confirmamos antes de pagar.</p></div><svg class="ruta-svg" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 8"><path d="M10 110C60 100 50 40 100 40s60 50 90-30"/></svg></div>
       <div class="env b rv d1"><div class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><h3>Entrega personal en Quito</h3><p>Según disponibilidad, en Conocoto y sectores de Quito. Coordinamos punto y hora por WhatsApp.</p></div></div>
     </div>
+    <div class="pagos rv" id="pagos">
+      <h3>Formas de pago</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>Efectivo</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h16M6 9V6l6-3 6 3v3M6 12v5M10 12v5M14 12v5M18 12v5M4 20h16"/></svg>Transferencia bancaria</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18h4"/></svg>Deuna</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg>Tarjeta de crédito</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg>Tarjeta de débito</li>
+      </ul>
+      <p>No vendemos fiado ni con crédito directo de la tienda: el pedido se entrega una vez pagado. Si prefiere pagar en cuotas, puede hacerlo con su tarjeta de crédito, según las condiciones de su banco.</p>
+    </div>
   </div>
 </section>
 
@@ -483,6 +503,7 @@ footer img{height:30px;opacity:.8}
         <details class="rv"><summary>¿Las réplicas son armas de fuego?</summary><p>No. Las réplicas de airsoft no usan pólvora ni munición real: disparan bolitas plásticas de 6 mm impulsadas por aire, gas o un motor eléctrico. Igual deben usarse con responsabilidad, en lugares adecuados y con protección.</p></details>
         <details class="rv"><summary>¿Qué necesito para comprar?</summary><p>Vendemos solo a mayores de edad, presentando su cédula. Para su factura le pediremos sus datos (cédula o RUC y correo). Si tiene dudas sobre el uso o el transporte de su réplica, le orientamos por WhatsApp.</p></details>
         <details class="rv"><summary>¿Hacen envíos a mi ciudad?</summary><p>Sí, enviamos a todo Ecuador por Servientrega. En Quito también podemos entregar en persona, según disponibilidad. Le confirmamos el costo y el tiempo de entrega antes de que pague.</p></details>
+        <details class="rv"><summary>¿Cómo puedo pagar?</summary><p>En efectivo, por transferencia bancaria, con Deuna o con tarjeta de crédito o débito. No vendemos fiado ni a crédito directo: el pedido se entrega una vez pagado.</p></details>
         <details class="rv"><summary>¿Los precios incluyen IVA?</summary><p>Sí, todos los precios de la página incluyen IVA. Cada compra lleva su factura electrónica.</p></details>
         <details class="rv"><summary>¿Tienen garantía?</summary><p>Sí. Todos nuestros productos tienen garantía por defectos de fábrica. Escríbanos por WhatsApp con su número de compra y le ayudamos.</p></details>
         <details class="rv"><summary>¿Soy principiante, qué me recomiendan?</summary><p>Escríbanos y le armamos un kit de inicio según su presupuesto: réplica, batería y cargador, BBs y protección para los ojos.</p></details>
@@ -504,6 +525,7 @@ footer img{height:30px;opacity:.8}
       <div><div style="font-weight:600;font-size:14px;margin-bottom:4px">Calificación</div><div class="pickstars" id="pick" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas"></div></div>
       <label>Comentario<textarea id="rCom" maxlength="600" required placeholder="Cuéntenos cómo fue su compra"></textarea></label>
       <input class="trampa" type="text" id="rWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="aviso-priv">Su nombre y comentario se publican en esta página. Vea cómo cuidamos sus datos en el <a href="privacidad.html">aviso de privacidad</a>.</p>
       <p class="msg" id="rMsg" hidden></p>
       <button class="btn na" type="submit" style="justify-self:start">Publicar reseña</button>
     </form>
@@ -536,7 +558,7 @@ Sábados: 10:00 a 16:00</b></div></div>
 </section>
 </main>
 
-<footer><div class="wrap"><img src="marca/logo-horizontal-claro.svg" alt="Airsoft.ec Importaciones" width="93" height="30"><span>© <span id="anio"></span> Airsoft.ec Importaciones · Precios con IVA incluido</span><span>Uso responsable: siempre con protección ocular y en lugares adecuados.</span></div></footer>
+<footer><div class="wrap"><img src="marca/logo-horizontal-claro.svg" alt="Airsoft.ec Importaciones" width="93" height="30"><span>© <span id="anio"></span> Airsoft.ec Importaciones · Precios con IVA incluido</span><span>Uso responsable: siempre con protección ocular y en lugares adecuados.</span><a href="privacidad.html">Aviso de privacidad</a></div></footer>
 <a class="flotante" data-wa="Hola, quisiera información sobre sus productos." href="#contacto" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.6-.3z"/></svg></a>
 
 <dialog id="ficha" aria-labelledby="fTit"><button class="cerrar" id="fCerrar" aria-label="Cerrar">×</button><div id="fBody"></div></dialog>
