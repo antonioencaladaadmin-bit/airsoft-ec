@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://antonioencaladaadmin-bit.github.io/airsoft-ec/sitemap.xml
