@@ -200,8 +200,11 @@ section.blk{position:relative;padding-block:80px}
 @keyframes late{0%,100%{box-shadow:0 0 0 0 rgba(62,138,54,.5)}50%{box-shadow:0 0 0 6px rgba(62,138,54,0)}}
 .badge.dest{left:auto;right:26px;background:var(--naranja);color:#1B1E14}
 .badge.dcto{top:auto;bottom:12px;background:#B42318;color:#fff}
-.precio .antes{font:600 15px var(--f);color:var(--suave);text-decoration:line-through;margin-left:8px;vertical-align:4px;white-space:nowrap}
-.fz .tx .precio .antes{font-size:18px;vertical-align:8px}
+.precio .antes{font:700 16px var(--f);color:#B42318;margin-left:10px;vertical-align:5px;white-space:nowrap}
+.precio .antes s{font-weight:600;color:var(--suave)}
+.fz .tx .precio .antes{font-size:19px;vertical-align:9px}
+.card .precio .antes{display:block;margin:7px 0 0;vertical-align:0}
+@media (max-width:560px){.card .precio .antes{font-size:14px}}
 .card .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card .cat-n{font:800 11px var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--musgo)}
 .card h3{font-family:var(--f);font-weight:700;font-size:16.5px;line-height:1.3;letter-spacing:0}
@@ -616,7 +619,7 @@ function pintarCats(){const cats=['Todas',...new Set(PRODS.map(p=>p.categoria))]
   $('#cats').innerHTML=cats.map(c=>`<button class="cat" aria-pressed="${c===CAT}" data-cat="${esc(c)}"><span class="ci">${icoCat(c)}</span>${esc(c)} <small>${c==='Todas'?PRODS.length:PRODS.filter(p=>p.categoria===c).length}</small></button>`).join('');
   contar($('#nProd'),PRODS.length);contar($('#nCat'),cats.length-1)}
 const dcto=p=>{const a=Number(p.precio_antes),n=Number(p.precio);return a>n&&n>0?Math.round((1-n/a)*100):0};
-const antes=p=>dcto(p)?`<s class="antes" aria-label="Antes ${esc(money(p.precio_antes))}">${money(p.precio_antes)}</s>`:'';
+const antes=p=>dcto(p)?`<span class="antes">Antes <s>${money(p.precio_antes)}</s></span>`:'';
 const msgPedido=p=>p.disponible?`Hola, me interesa: ${p.nombre} (${money(p.precio)}). ¿Me ayuda con el pedido? Mi ciudad es: `:`Hola, me interesa: ${p.nombre}. Vi que está agotado, ¿cuándo vuelve a llegar?`;
 function pintarGrid(){const q=Q.trim().toLowerCase();
   const l=PRODS.filter(p=>(CAT==='Todas'||p.categoria===CAT)&&(!q||(p.nombre+' '+p.categoria+' '+p.descripcion).toLowerCase().includes(q)));
@@ -624,7 +627,7 @@ function pintarGrid(){const q=Q.trim().toLowerCase();
   if(!l.length){$('#grid').innerHTML=`<div class="vacio"><img src="marca/emblema.svg" alt=""><b>No encontramos productos</b>Pruebe con otra palabra o categoría.</div>`;return}
   $('#grid').innerHTML=l.map((p,i)=>{const f=p.fotos[0];return `<article class="card rv" style="transition-delay:${Math.min(i,8)*60}ms">
     <button class="ph" data-ver="${esc(p.id)}" aria-label="Ver ${esc(p.nombre)}">${f?`<img src="${esc(foto(f))}" alt="${esc(p.nombre)}" loading="lazy">`:`<span class="sinfoto"><img src="marca/emblema.svg" alt=""></span>`}<span class="badge ${p.disponible?'ok':'no'}"><i></i>${p.disponible?'Disponible':'Agotado'}</span>${p.destacado?'<span class="badge dest">★ Destacado</span>':''}${dcto(p)?`<span class="badge dcto">−${dcto(p)}%</span>`:''}<span class="ver">Ver detalles</span></button>
-    <div class="bd"><div class="cat-n">${esc(p.categoria)}</div><h3>${esc(p.nombre)}</h3><div class="precio">${money(p.precio)}${antes(p)}<small>IVA incl.</small></div>
+    <div class="bd"><div class="cat-n">${esc(p.categoria)}</div><h3>${esc(p.nombre)}</h3><div class="precio">${money(p.precio)}<small>IVA incl.</small>${antes(p)}</div>
     <div class="acc"><button class="btn ln sm" data-ver="${esc(p.id)}" style="color:var(--tinta)">Ver</button><a class="btn wa sm" data-wa="${esc(msgPedido(p))}" href="#contacto">${p.disponible?'Pedir':'Consultar'}</a></div></div></article>`}).join('');
   pintarWa();observar()}
 
