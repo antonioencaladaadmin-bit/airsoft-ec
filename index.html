@@ -544,8 +544,8 @@ footer img{height:30px;opacity:.8}
     <div class="blk-h rv"><div><div class="eyebrow">Contacto</div><h2>Hablemos</h2><p>La forma más rápida de comprar o resolver dudas es por WhatsApp.</p></div></div>
     <div class="c-grid">
       <div class="mapa rv">
-        <iframe id="mapaG" title="Mapa de la zona donde estamos" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Garc%C3%ADa%20Moreno%20y%20Pedro%20Bruning%2C%20Conocoto%2C%20Quito%2C%20Ecuador&amp;z=16&amp;output=embed"></iframe>
-        <div class="rot"><span>Estamos en</span><b id="cUbic">Conocoto, Quito, Ecuador</b><small style="color:#9E9779">Ventas en línea y entregas coordinadas.</small><a id="mapaLink" href="https://www.google.com/maps/search/?api=1&amp;query=Garc%C3%ADa%20Moreno%20y%20Pedro%20Bruning%2C%20Conocoto%2C%20Quito%2C%20Ecuador" target="_blank" rel="noopener noreferrer">Abrir en Google Maps ↗</a></div>
+        <iframe id="mapaG" title="Mapa de la zona donde estamos" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=-0.293%2C-78.478&amp;z=15&amp;output=embed"></iframe>
+        <div class="rot"><span>Estamos en</span><b id="cUbic">Conocoto, Quito, Ecuador</b><small style="color:#9E9779">Ventas en línea y entregas coordinadas.</small><a id="mapaLink" href="https://www.google.com/maps/search/?api=1&amp;query=-0.293%2C-78.478" target="_blank" rel="noopener noreferrer">Abrir en Google Maps ↗</a></div>
       </div>
       <div class="cbox-lista">
         <div class="cbox rv"><div class="ic wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></div><div style="min-width:0"><span>WhatsApp</span><b id="cWa">+593 98 893 7243</b></div><a class="btn wa sm" data-wa="Hola, quisiera información sobre sus productos." href="#contacto">Escribir</a></div>
@@ -598,7 +598,7 @@ function pintarWa(){document.querySelectorAll('[data-wa]').forEach(a=>{const l=w
 
 function pintarInfo(){
   const ubi=INFO.ubicacion||'Conocoto, Quito, Ecuador';$('#cUbic').textContent=ubi;
-  // Punto aproximado: esquina García Moreno y Pedro Bruning, Conocoto (no es la dirección exacta)
+  // Punto aproximado: zona del redondel del Tía de Conocoto (no es la dirección exacta)
   $('#cWa').textContent=waNum()?'+'+waNum().replace(/^(\d{3})(\d{2})(\d{3})(\d+)$/,'$1 $2 $3 $4'):'Próximamente';
   $('#cHor').textContent=(INFO.horario||'Lunes a sábado').replace(/\s*·\s*/g,'\n');$('#cMail').textContent=INFO.correo||'—';
   const red=(id,url)=>{const a=$('#'+id),t=$('#'+id+'Txt');if(okUrl(url)){a.href=url;let h='';try{h=new URL(url).pathname.split('/').filter(Boolean)[0]||''}catch(_){}t.textContent=h?(h.startsWith('@')?h:'@'+h):'Ver perfil';}else{a.removeAttribute('href');t.textContent='Próximamente'}};
