@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="canonical" href="https://antonioencaladaadmin-bit.github.io/airsoft-ec/">
 <meta property="og:url" content="https://antonioencaladaadmin-bit.github.io/airsoft-ec/">
@@ -26,7 +27,7 @@
   --tinta:#1B1E14;--suave:#5F6352;--linea:#DCD5C0;--naranja:#E07B24;--naranja2:#F29B4B;--wa:#1E9E4E;--wa-osc:#167A3B;
   --ok:#2F6B2A;--ok-bg:#E3EED7;--no:#9B2C1F;--no-bg:#F5DDD7;
   --f-tit:'Anton',Impact,'Arial Narrow',sans-serif;--f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --r:16px;--sombra:0 14px 34px rgba(27,30,20,.14);--corte:18px;color-scheme:light;
+  --r:16px;--sombra:0 14px 34px rgba(27,30,20,.14);--corte:18px;color-scheme:only light;
   --topo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%23D8C99B' stroke-width='1.1'%3E%3Cpath d='M260 70c90 0 170 60 175 150s-60 190-170 195S70 360 75 250 170 70 260 70z'/%3E%3Cpath d='M262 112c70 0 128 48 132 112s-48 150-130 152-150-60-148-140 76-124 146-124z'/%3E%3Cpath d='M266 152c48 0 88 34 90 78s-36 104-90 104-100-40-98-94 50-88 98-88z'/%3E%3Cpath d='M268 192c28 0 50 20 50 46s-22 56-52 56-56-22-54-52 28-50 56-50z'/%3E%3Cpath d='M-20 480c80-40 150-20 210 10s130 60 210 20 130-60 160-50'/%3E%3Cpath d='M-20 30c70 30 120 20 180-10s120-40 190-10 120 40 190 10'/%3E%3C/g%3E%3C/svg%3E");
   --hexes:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48' viewBox='0 0 56 48'%3E%3Cpath d='M14 0h28l14 24-14 24H14L0 24z' fill='none' stroke='%23D8C99B' stroke-width='1.2'/%3E%3C/svg%3E");
   --rayas:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,transparent 10px 22px);
@@ -183,6 +184,12 @@ section.blk{position:relative;padding-block:80px}
 .cat[aria-pressed="true"] .ci{background:var(--naranja);color:#1B1E14}
 .cat[aria-pressed="true"] small{color:#B7AF94}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.paginas{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:28px}
+.paginas:empty{display:none}
+.paginas button{min-width:44px;height:44px;border-radius:12px;border:2px solid var(--linea);background:#fff;font:800 15px var(--f);color:var(--oscuro);cursor:pointer;padding:0 12px}
+.paginas button.on{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.paginas button:disabled{opacity:.35;cursor:default}
+.paginas button:not(:disabled):not(.on):hover{border-color:var(--oliva)}
 .card{position:relative;background:var(--papel);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;clip-path:polygon(0 0,calc(100% - var(--corte)) 0,100% var(--corte),100% 100%,0 100%);transition:transform .3s,box-shadow .3s;box-shadow:0 2px 0 var(--linea)}
 .card:hover{transform:translateY(-6px);box-shadow:var(--sombra)}
 .card .ph{aspect-ratio:1/1;background:radial-gradient(circle at 50% 40%,#F4EFE0,#E2DAC2);position:relative;cursor:pointer;border:0;padding:0;width:100%;overflow:hidden}
@@ -245,9 +252,9 @@ dialog#ficha::backdrop{background:rgba(20,22,15,.7);backdrop-filter:blur(3px)}
 @media (max-width:720px){.fz{grid-template-columns:1fr}.fz .tx{padding:20px}.fz .tx h3{font-size:27px}}
 
 /* ===== Cómo comprar ===== */
-.ruta{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.ruta{counter-reset:paso;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .ruta::before{content:"";position:absolute;top:44px;left:12%;right:12%;border-top:3px dashed rgba(75,83,32,.35)}
-.paso{position:relative;text-align:center;padding:0 10px}
+.paso{counter-increment:paso;position:relative;text-align:center;padding:0 10px}
 .paso .hx{position:relative;width:90px;height:90px;margin:0 auto 16px;display:grid;place-items:center;background:var(--oliva);color:var(--arena);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);transition:transform .3s,background .3s}
 .paso:hover .hx{transform:rotate(-8deg) scale(1.06);background:var(--naranja);color:#1B1E14}
 .paso .hx svg{width:36px;height:36px}
@@ -273,7 +280,7 @@ dialog#ficha::backdrop{background:rgba(20,22,15,.7);backdrop-filter:blur(3px)}
 .aviso-priv{margin:0;font-size:12.5px;color:var(--suave)}.aviso-priv a{color:var(--oliva);font-weight:600}
 footer a{color:#B9B092}
 .env .ruta-svg{position:absolute;right:-10px;bottom:-14px;width:170px;opacity:.18;color:var(--arena)}
-@media (max-width:860px){.ruta{grid-template-columns:1fr;gap:30px}.ruta::before{top:0;bottom:0;left:45px;right:auto;border-top:0;border-left:3px dashed rgba(75,83,32,.35)}.paso{display:grid;grid-template-columns:90px 1fr;gap:16px;text-align:left;align-items:center}.paso .hx{margin:0}.paso .n{left:66px}.paso p{margin:0}.envios{grid-template-columns:1fr}}
+@media (max-width:860px){.ruta{grid-template-columns:1fr;gap:30px}.ruta::before{top:0;bottom:0;left:45px;right:auto;border-top:0;border-left:3px dashed rgba(75,83,32,.35)}.paso{display:grid;grid-template-columns:90px 1fr;gap:16px;text-align:left;align-items:center}.paso .hx{margin:0}.paso .n{display:none}.paso h3::before{content:counter(paso) ". ";color:var(--naranja)}.paso p{margin:0}.envios{grid-template-columns:1fr}}
 
 /* ===== Preguntas ===== */
 .preguntas{background:var(--oscuro);color:#E6DFC6;overflow:hidden}
@@ -362,7 +369,7 @@ a.cbox:not([href]){cursor:default}
 #cHor{white-space:pre-line}
 .cbox .btn{margin-left:auto}
 .redes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-@media (max-width:860px){.c-grid{grid-template-columns:1fr}.mapa{min-height:240px}.cbox .btn{display:none}}
+@media (max-width:860px){.c-grid{grid-template-columns:1fr}.mapa{display:block;min-height:0;padding:0}.mapa iframe{position:relative;display:block;height:260px}.mapa .rot{border:0;border-radius:0;padding:14px 18px 16px;backdrop-filter:none;background:#1B1E14}.mapa .rot b{font-size:16px}.cbox .btn{display:none}}
 footer{background:#14160F;color:#8E8870;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:24px}
 footer img{height:30px;opacity:.8}
@@ -458,6 +465,7 @@ footer img{height:30px;opacity:.8}
       <div class="cats" id="cats" role="toolbar" aria-label="Categorías"></div>
     </div>
     <div id="grid" class="grid" aria-live="polite"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <nav id="paginas" class="paginas" aria-label="Páginas del catálogo"></nav>
   </div>
 </section>
 
@@ -590,7 +598,7 @@ const IC={
 function icoCat(c){const n=c.toLowerCase();const k=c==='Todas'?'todo':/r[eé]plica|rifle|pistola|aeg|gbb|sniper/.test(n)?'replica':/bb|munici|bolit|gas|co2|green/.test(n)?'bbs':/protec|gafa|m[aá]scara|casco|lente/.test(n)?'prote':/bater|cargador|lipo/.test(n)?'bateria':/repuest|mantenim|herramient|upgrade|acceso/.test(n)?'repuesto':/equipo|chaleco|t[aá]ctic|ropa|mochila|guante|uniform/.test(n)?'equipo':'otro';
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`}
 
-let INFO={},PRODS=[],RES=[],CAT='Todas',Q='',VERRES=6;
+let INFO={},PRODS=[],RES=[],CAT='Todas',Q='',VERRES=6,PAG=1;const POR_PAG=10;
 const WA_RESPALDO='593988937243'; // por si la base de datos tarda en responder, los botones igual abren WhatsApp
 const waNum=()=>((INFO.whatsapp||'').replace(/\D/g,'')||WA_RESPALDO);
 const waLink=t=>waNum()?`https://wa.me/${waNum()}?text=${encodeURIComponent(t)}`:'';
@@ -621,8 +629,12 @@ const msgPedido=p=>p.disponible?`Hola, me interesa: ${p.nombre} (${money(p.preci
 function pintarGrid(){const q=Q.trim().toLowerCase();
   const l=PRODS.filter(p=>(CAT==='Todas'||p.categoria===CAT)&&(!q||(p.nombre+' '+p.categoria+' '+p.descripcion).toLowerCase().includes(q)));
   if(!PRODS.length){$('#grid').innerHTML=`<div class="vacio"><img src="marca/emblema.svg" alt=""><b>Estamos preparando el catálogo</b>Escríbanos por WhatsApp y le contamos qué tenemos disponible.</div>`;return}
+  const pagEl=$('#paginas');if(pagEl)pagEl.innerHTML='';
   if(!l.length){$('#grid').innerHTML=`<div class="vacio"><img src="marca/emblema.svg" alt=""><b>No encontramos productos</b>Pruebe con otra palabra o categoría.</div>`;return}
-  $('#grid').innerHTML=l.map((p,i)=>{const f=p.fotos[0];return `<article class="card rv" style="transition-delay:${Math.min(i,8)*60}ms">
+  const tot=Math.ceil(l.length/POR_PAG);if(PAG>tot)PAG=tot;if(PAG<1)PAG=1;
+  if(tot>1&&pagEl)pagEl.innerHTML=`<button type="button" data-pag="${PAG-1}" ${PAG===1?'disabled':''} aria-label="Página anterior">‹</button>`+Array.from({length:tot},(_,i)=>`<button type="button" data-pag="${i+1}" ${i+1===PAG?'aria-current="page" class="on"':''}>${i+1}</button>`).join('')+`<button type="button" data-pag="${PAG+1}" ${PAG===tot?'disabled':''} aria-label="Página siguiente">›</button>`;
+  const desde=(PAG-1)*POR_PAG;const lp=l.slice(desde,desde+POR_PAG);
+  $('#grid').innerHTML=lp.map((p,i)=>{const f=p.fotos[0];return `<article class="card rv" style="transition-delay:${Math.min(i,8)*60}ms">
     <button class="ph" data-ver="${esc(p.id)}" aria-label="Ver ${esc(p.nombre)}">${f?`<img src="${esc(foto(f))}" alt="${esc(p.nombre)}" loading="lazy">`:`<span class="sinfoto"><img src="marca/emblema.svg" alt=""></span>`}<span class="badge ${p.disponible?'ok':'no'}"><i></i>${p.disponible?'Disponible':'Agotado'}</span>${p.destacado?'<span class="badge dest">★ Destacado</span>':''}${dcto(p)?`<span class="badge dcto">−${dcto(p)}%</span>`:''}<span class="ver">Ver detalles</span></button>
     <div class="bd"><div class="cat-n">${esc(p.categoria)}</div><h3>${esc(p.nombre)}</h3><div class="precio">${money(p.precio)}<small>IVA incl.</small>${antes(p)}</div>
     <div class="acc"><button class="btn ln sm" data-ver="${esc(p.id)}" style="color:var(--tinta)">Ver</button><a class="btn wa sm" data-wa="${esc(msgPedido(p))}" href="#contacto">${p.disponible?'Pedir':'Consultar'}</a></div></div></article>`}).join('');
@@ -666,13 +678,14 @@ async function cargar(){
 
 document.addEventListener('click',e=>{
   const v=e.target.closest('[data-ver]');if(v){abrirFicha(v.dataset.ver);return}
-  const c=e.target.closest('[data-cat]');if(c){CAT=c.dataset.cat;pintarCats();pintarGrid();return}
+  const c=e.target.closest('[data-cat]');if(c){CAT=c.dataset.cat;PAG=1;pintarCats();pintarGrid();return}
+  const pg=e.target.closest('[data-pag]');if(pg){PAG=+pg.dataset.pag;pintarGrid();const g=document.getElementById('catalogo');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});return}
   const s=e.target.closest('[data-e]');if(s){ESTR=+s.dataset.e;pintarPick();return}
   const w=e.target.closest('[data-wa]');if(w&&!waNum()){e.preventDefault();document.getElementById('contacto').scrollIntoView()}
   if(e.target.closest('#menu a')){$('#menu').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')}
 });
 $('#menuBtn').onclick=()=>{const o=$('#menu').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)};
-$('#q').addEventListener('input',e=>{Q=e.target.value;pintarGrid()});
+$('#q').addEventListener('input',e=>{Q=e.target.value;PAG=1;pintarGrid()});
 $('#fCerrar').onclick=()=>$('#ficha').close();
 $('#ficha').addEventListener('click',e=>{if(e.target===$('#ficha'))$('#ficha').close()});
 $('#masRes').onclick=()=>{VERRES+=6;pintarRes()};
