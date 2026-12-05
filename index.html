@@ -8,7 +8,7 @@
 <title>Airsoft.ec Importaciones · Equipo de airsoft en Quito</title>
 <meta name="description" content="Réplicas, accesorios y equipo de airsoft importado. Envíos a todo Ecuador por Servientrega y entregas en Quito. Pedidos por WhatsApp.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: https://zwmrszogwhvewqedtypa.supabase.co; connect-src 'self' https://zwmrszogwhvewqedtypa.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: https://zwmrszogwhvewqedtypa.supabase.co; connect-src 'self' https://zwmrszogwhvewqedtypa.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://www.google.com; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){}}</script>
 <meta name="theme-color" content="#1B1E14">
@@ -337,8 +337,10 @@ form.dejar textarea{min-height:100px;resize:vertical}
 .contacto .blk-h h2{color:var(--arena)}
 .contacto .blk-h p{color:#BDB59A}
 .c-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
-.mapa{position:relative;border-radius:24px;background:#2C3122;overflow:hidden;min-height:320px;display:flex;align-items:flex-end;padding:22px}
-.mapa svg.topo{position:absolute;inset:0;width:100%;height:100%}
+.mapa{position:relative;border-radius:24px;background:#2C3122;overflow:hidden;min-height:360px;display:flex;align-items:flex-end;padding:22px;pointer-events:none}.mapa iframe{pointer-events:auto}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.75) contrast(1.02)}
+.mapa .rot a{margin-top:6px;color:var(--naranja);font-weight:700;font-size:14px;text-decoration:none}.mapa .rot a:hover{text-decoration:underline}
+.mapa .rot{pointer-events:auto}
 .mapa .pin{position:absolute;left:54%;top:42%;transform:translate(-50%,-100%);color:var(--naranja);width:44px;height:44px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));animation:flota 3s ease-in-out infinite}
 .mapa .pulso{position:absolute;left:54%;top:42%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--naranja);opacity:.6;animation:pulso 2s ease-out infinite}
 @keyframes pulso{to{transform:scale(5);opacity:0}}
@@ -542,13 +544,8 @@ footer img{height:30px;opacity:.8}
     <div class="blk-h rv"><div><div class="eyebrow">Contacto</div><h2>Hablemos</h2><p>La forma más rápida de comprar o resolver dudas es por WhatsApp.</p></div></div>
     <div class="c-grid">
       <div class="mapa rv">
-        <svg class="topo" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#D8C99B" aria-hidden="true">
-          <g opacity=".22" stroke-width="1.3"><path d="M320 150c70 0 120 30 118 70s-60 80-130 80-140-30-138-80 80-70 150-70z"/><path d="M322 170c48 0 84 20 82 48s-44 56-94 56-96-22-94-56 58-48 106-48z"/><path d="M324 190c28 0 48 12 46 28s-24 32-54 32-56-12-54-32 34-28 62-28z"/><path d="M-10 90c90-30 160 10 230-20s140-50 220-20 120 30 170 0"/><path d="M-10 60c90-30 170 0 240-30s150-40 230-10 110 20 150-10"/><path d="M-10 300c100-20 150 20 240 0s140-60 230-30 100 30 150 10"/></g>
-          <path d="M60 330C140 260 200 240 320 150" stroke="#E07B24" stroke-width="3" stroke-dasharray="6 8" opacity=".6"/>
-        </svg>
-        <span class="pulso"></span>
-        <svg class="pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
-        <div class="rot"><span>Estamos en</span><b id="cUbic">Conocoto, Quito, Ecuador</b><small style="color:#9E9779">Ventas en línea y entregas coordinadas.</small></div>
+        <iframe id="mapaG" title="Mapa de la zona donde estamos" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Conocoto%2C%20Quito%2C%20Ecuador&amp;z=14&amp;output=embed"></iframe>
+        <div class="rot"><span>Estamos en</span><b id="cUbic">Conocoto, Quito, Ecuador</b><small style="color:#9E9779">Ventas en línea y entregas coordinadas.</small><a id="mapaLink" href="https://www.google.com/maps/search/?api=1&amp;query=Conocoto%2C%20Quito%2C%20Ecuador" target="_blank" rel="noopener noreferrer">Abrir en Google Maps ↗</a></div>
       </div>
       <div class="cbox-lista">
         <div class="cbox rv"><div class="ic wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></div><div style="min-width:0"><span>WhatsApp</span><b id="cWa">+593 98 893 7243</b></div><a class="btn wa sm" data-wa="Hola, quisiera información sobre sus productos." href="#contacto">Escribir</a></div>
@@ -600,7 +597,9 @@ const waLink=t=>waNum()?`https://wa.me/${waNum()}?text=${encodeURIComponent(t)}`
 function pintarWa(){document.querySelectorAll('[data-wa]').forEach(a=>{const l=waLink(a.dataset.wa);if(l){a.href=l;a.target='_blank';a.rel='noopener'}else{a.href='#contacto';a.removeAttribute('target')}})}
 
 function pintarInfo(){
-  $('#cUbic').textContent=INFO.ubicacion||'Conocoto, Quito, Ecuador';
+  const ubi=INFO.ubicacion||'Conocoto, Quito, Ecuador';$('#cUbic').textContent=ubi;
+  const q=encodeURIComponent(ubi),src='https://www.google.com/maps?q='+q+'&z=14&output=embed',mg=$('#mapaG');if(mg&&mg.getAttribute('src')!==src)mg.setAttribute('src',src);
+  const ml=$('#mapaLink');if(ml)ml.href='https://www.google.com/maps/search/?api=1&query='+q;
   $('#cWa').textContent=waNum()?'+'+waNum().replace(/^(\d{3})(\d{2})(\d{3})(\d+)$/,'$1 $2 $3 $4'):'Próximamente';
   $('#cHor').textContent=(INFO.horario||'Lunes a sábado').replace(/\s*·\s*/g,'\n');$('#cMail').textContent=INFO.correo||'—';
   const red=(id,url)=>{const a=$('#'+id),t=$('#'+id+'Txt');if(okUrl(url)){a.href=url;let h='';try{h=new URL(url).pathname.split('/').filter(Boolean)[0]||''}catch(_){}t.textContent=h?(h.startsWith('@')?h:'@'+h):'Ver perfil';}else{a.removeAttribute('href');t.textContent='Próximamente'}};
